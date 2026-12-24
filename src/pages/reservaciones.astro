@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Consulta disponibilidad | Hospedaje Doña Pimpa, Pedernales" description="Solicita disponibilidad y tarifas de Hospedaje Doña Pimpa en Pedernales directamente por WhatsApp.">
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Reserva directa</span><h1>Consulta tu estadía</h1><p class="lead">Completa tus fechas y envía una solicitud al hospedaje.</p></div></section>
+<section class="section"><div class="wrap split"><div class="form"><form id="booking"><div class="fields"><label class="field">Llegada<input required type="date" name="arrival" id="arrival"/></label><label class="field">Salida<input required type="date" name="departure" id="departure"/></label><label class="field">Adultos<select name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 o más</option></select></label><label class="field">Niños<select name="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4 o más</option></select></label><label class="field wide">Notas opcionales<textarea name="notes" rows="3" maxlength="300" placeholder="Ej.: necesidades especiales"></textarea></label></div><button class="btn" type="submit">Consultar por WhatsApp</button><p class="fine" id="notice">Se abrirá WhatsApp con un mensaje preparado. Tú decides si deseas enviarlo. La reserva no se confirma automáticamente.</p></form></div><div><img src="/images/habitacion-azul.webp" alt="Habitación con cama y cortinas azules"/><h2>Estamos para orientarte</h2><p>Confirma precios, capacidad, servicios, ubicación exacta y condiciones directamente con el hospedaje antes de viajar.</p><a href="tel:+18493441290">Llamar: +1 849-344-1290</a></div></div></section>
+<script>
+const f=document.querySelector<HTMLFormElement>('#booking')!, a=document.querySelector<HTMLInputElement>('#arrival')!, d=document.querySelector<HTMLInputElement>('#departure')!;
+const ymd=(dt:Date)=>[dt.getFullYear(),String(dt.getMonth()+1).padStart(2,'0'),String(dt.getDate()).padStart(2,'0')].join('-');
+a.min=ymd(new Date());
+function setDeparture(){ const base=new Date((a.value||a.min)+'T12:00:00');base.setDate(base.getDate()+1);d.min=ymd(base); if(d.value&&d.value<d.min)d.value='';}
+setDeparture();a.addEventListener('change',setDeparture);
+f.addEventListener('submit',(e)=>{e.preventDefault();if(!f.reportValidity())return;const x=new FormData(f);const msg='Hola, quisiera consultar disponibilidad en Hospedaje Doña Pimpa.\nLlegada: '+x.get('arrival')+'\nSalida: '+x.get('departure')+'\nAdultos: '+x.get('adults')+'\nNiños: '+x.get('children')+(x.get('notes')?'\nNotas: '+x.get('notes'):'');window.location.href='https://wa.me/18493441290?text='+encodeURIComponent(msg);});
+</script></Layout>

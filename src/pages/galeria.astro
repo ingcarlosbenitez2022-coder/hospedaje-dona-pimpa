@@ -1,0 +1,5 @@
+---
+import Layout from '../layouts/Layout.astro';
+const photos=[['fachada','Fachada'],['terraza','Terraza con mecedoras'],['habitacion-azul','Habitación con cortinas azules'],['habitacion-grupo','Habitación con varias camas'],['habitacion-rosa','Dormitorio con cortinas rosadas'],['habitacion','Dormitorio con televisor'],['habitacion-azul-2','Dormitorio con mesita']];
+---
+<Layout title="Galería de fotos | Hospedaje Doña Pimpa" description="Conoce la fachada, terraza y habitaciones de Hospedaje Doña Pimpa en Pedernales."><section class="page-hero"><div class="wrap"><span class="eyebrow">En imágenes</span><h1>Galería de fotos</h1><p class="lead">Recorre nuestro hospedaje antes de tu visita.</p></div></section><section class="section"><div class="wrap grid gallery">{photos.map(([img,t])=><figure><a href={'/images/'+img+'.webp'}><img src={'/images/'+img+'.webp'} alt={t} loading="lazy"/></a><figcaption>{t} · Hospedaje Doña Pimpa</figcaption></figure>)}</div></section></Layout>
