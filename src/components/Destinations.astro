@@ -1,0 +1,10 @@
+---
+import DestinationCard from './DestinationCard.astro';
+const destinations=[
+{name:'Bahía de las Águilas',image:'/images/bahia-aguilas.webp',alt:'Playa de arena blanca y mar turquesa en Bahía de las Águilas',description:'Planifica una jornada de playa y naturaleza.',href:'/turismo/bahia-de-las-aguilas/',author:'jordina_collellcortacans',source:'https://commons.wikimedia.org/wiki/File:Bahia_de_las_Aguilas_Dominican_Republic.jpg',license:'CC BY-SA 2.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/2.0/'},
+{name:'Cabo Rojo',image:'/images/cabo-rojo.webp',alt:'Paisaje costero de Cabo Rojo, Pedernales',description:'Descubre la costa y prepara tu recorrido.',href:'/turismo/cabo-rojo/',author:'---=XEON=---',source:'https://commons.wikimedia.org/wiki/File:Sea_-_Coast_-_Sky_-_panoramio.jpg',license:'CC BY 3.0',licenseUrl:'https://creativecommons.org/licenses/by/3.0/'},
+{name:'Hoyo de Pelempito',image:'/images/hoyo-pelempito.webp',alt:'Paisaje montañoso del Hoyo de Pelempito, Pedernales',description:'Disfruta los paisajes de la Sierra de Bahoruco. Confirma acceso y condiciones de visita.',author:'Eric Carrasco-Nuñez',source:'https://commons.wikimedia.org/wiki/File:Hoyo_de_Pelempito.jpg',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
+{name:'Playa de Pedernales',image:'/images/playa-pedernales.webp',alt:'Palmera y paisaje de playa en Pedernales',description:'Descubre la costa del municipio durante tu estadía.',author:'PhilippJohn',source:'https://commons.wikimedia.org/wiki/File:Playa_de_Pedernales.jpg',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'}
+];
+---
+<div class="destination-grid">{destinations.map(d=><DestinationCard {...d}/>)}</div>

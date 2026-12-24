@@ -1,0 +1,9 @@
+---
+const reviews=[
+ {name:'Dorota D.',stars:5,quote:'Muy limpio, tranquilo y con una ubicación excelente'},
+ {name:'Juan S.',stars:5,quote:'muy limpio y ordenado'},
+ {name:'Cristofer C.',stars:4,quote:'Muy agradable el lugar y muy buena atención'},
+];
+const reviewsUrl='https://www.google.com/maps/place/Hospedajes+Do%C3%B1a+Pimpa+(nercy)+en+Pedernales+con+habitaciones+c%C3%B3modas,+WiFi+gratis,+aire+acondicionado+y+f%C3%A1cil+acceso./@18.0313748,-71.7503695,17z/data=!4m11!3m10!1s0x8eba31b367323cf3:0x3da1103a37ebec7e!5m2!4m1!1i2!8m2!3d18.0313748!4d-71.7477892!9m1!1b1!16s%2Fg%2F11v0jb8kcw?entry=ttu';
+---
+<section class="section" id="opiniones"><div class="wrap"><div class="section-head"><span class="eyebrow">Experiencias reales</span><h2>Opiniones destacadas de nuestros huéspedes</h2><p class="lead">Una selección de comentarios positivos publicados en Google Maps.</p><p class="rating-summary"><strong>4,4/5</strong> <span class="stars" aria-hidden="true">★★★★☆</span> <span>20 opiniones en Google</span></p><p class="fine">Valoración consultada el 24 de diciembre de 2026.</p></div><div class="grid">{reviews.map(r=><article class="card card-body review"><div class="stars" aria-label={r.stars+' de 5 estrellas'}>{'★'.repeat(r.stars)}{'☆'.repeat(5-r.stars)}</div><blockquote>“{r.quote}”</blockquote><div class="review-by"><span class="review-initial" aria-hidden="true">{r.name[0]}</span><div><strong>{r.name}</strong><small>Extracto de una opinión en Google Maps</small></div></div></article>)}</div><div class="actions"><a class="btn secondary" href={reviewsUrl} target="_blank" rel="noopener noreferrer">Ver todas las opiniones en Google Maps</a></div></div></section>

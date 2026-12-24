@@ -1,14 +1,38 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import {rooms} from '../data/rooms';
+import {plans} from '../data/plans';
 ---
 <Layout title="Consulta disponibilidad | Hospedaje Doña Pimpa, Pedernales" description="Solicita disponibilidad y tarifas de Hospedaje Doña Pimpa en Pedernales directamente por WhatsApp.">
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Reserva directa</span><h1>Consulta tu estadía</h1><p class="lead">Completa tus fechas y envía una solicitud al hospedaje.</p></div></section>
-<section class="section"><div class="wrap split"><div class="form"><form id="booking"><div class="fields"><label class="field">Llegada<input required type="date" name="arrival" id="arrival"/></label><label class="field">Salida<input required type="date" name="departure" id="departure"/></label><label class="field">Adultos<select name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 o más</option></select></label><label class="field">Niños<select name="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4 o más</option></select></label><label class="field wide">Notas opcionales<textarea name="notes" rows="3" maxlength="300" placeholder="Ej.: necesidades especiales"></textarea></label></div><button class="btn" type="submit">Consultar por WhatsApp</button><p class="fine" id="notice">Se abrirá WhatsApp con un mensaje preparado. Tú decides si deseas enviarlo. La reserva no se confirma automáticamente.</p></form></div><div><img src="/images/habitacion-azul.webp" alt="Habitación con cama y cortinas azules"/><h2>Estamos para orientarte</h2><p>Confirma precios, capacidad, servicios, ubicación exacta y condiciones directamente con el hospedaje antes de viajar.</p><a href="tel:+18493441290">Llamar: +1 849-344-1290</a></div></div></section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Reserva directa</span><h1>Consulta tu estadía</h1><p class="lead">Contamos con 10 habitaciones. Selecciona una fotografía o tipo de habitación de preferencia y completa tus fechas para consultar disponibilidad.</p></div></section>
+<section class="section"><div class="wrap split"><div class="form"><form id="booking"><div class="fields">
+<label class="field wide">Tipo de habitación o plan<select name="plan" id="plan"><option value="">Sin preferencia: consultar opciones</option>{plans.map(p=><option value={p.id}>{p.label}</option>)}</select></label>
+<label class="field wide">Habitación de preferencia<select name="room" id="room"><option value="">Sin preferencia: consultar opciones</option>{rooms.map(r=><option value={r.id}>{r.label}</option>)}</select></label>
+<div id="room-preview" class="room-preview wide" hidden><img id="room-photo" width="240" height="155" alt=""/><div><strong id="room-label"></strong><p class="fine">Se incluirá un enlace a esta fotografía en tu mensaje de WhatsApp.</p></div></div>
+<label class="field">Llegada<input required type="date" name="arrival" id="arrival"/></label>
+<label class="field">Salida<input required type="date" name="departure" id="departure"/></label>
+<label class="field">Adultos<select name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 o más</option></select></label>
+<label class="field">Niños<select name="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4 o más</option></select></label>
+<label class="field wide">Notas opcionales<textarea name="notes" rows="3" maxlength="300" placeholder="Ej.: necesidades especiales"></textarea></label>
+</div><button class="btn" type="submit">Consultar por WhatsApp</button><p class="fine" id="notice">Se abrirá WhatsApp con un mensaje preparado. Si elegiste habitación, incluirá el enlace de su foto. Tú decides si deseas enviarlo; la disponibilidad y la habitación exacta se confirman directamente con el hospedaje.</p></form></div><div><img src="/images/habitacion-azul.webp" alt="Habitación con cama y cortinas azules"/><h2>Estamos para orientarte</h2><p>Confirma precios, capacidad, servicios, ubicación y condiciones directamente con el hospedaje antes de viajar.</p><a href="tel:+18493441290">Llamar: +1 849-344-1290</a></div></div></section>
 <script>
+import {rooms} from '../data/rooms';
+import {plans} from '../data/plans';
+import {makeBookingLink} from '../lib/booking';
 const f=document.querySelector<HTMLFormElement>('#booking')!, a=document.querySelector<HTMLInputElement>('#arrival')!, d=document.querySelector<HTMLInputElement>('#departure')!;
+const select=document.querySelector<HTMLSelectElement>('#room')!, preview=document.querySelector<HTMLDivElement>('#room-preview')!, photo=document.querySelector<HTMLImageElement>('#room-photo')!, label=document.querySelector<HTMLElement>('#room-label')!;
+const planSelect=document.querySelector<HTMLSelectElement>('#plan')!;
+const params=new URLSearchParams(window.location.search);
+const planRequested=params.get('tipo');
+if(plans.some(p=>p.id===planRequested))planSelect.value=planRequested!;
+const requested=params.get('habitacion');
+if(rooms.some(r=>r.id===requested))select.value=requested!;
+function selectedRoom(){return rooms.find(r=>r.id===select.value);}
+function updateRoom(){const r=selectedRoom();preview.hidden=!r;if(r){photo.src=r.photo;photo.alt=r.label;label.textContent=r.label;}else{photo.removeAttribute('src');photo.alt='';label.textContent='';}}
+updateRoom();select.addEventListener('change',updateRoom);
 const ymd=(dt:Date)=>[dt.getFullYear(),String(dt.getMonth()+1).padStart(2,'0'),String(dt.getDate()).padStart(2,'0')].join('-');
 a.min=ymd(new Date());
-function setDeparture(){ const base=new Date((a.value||a.min)+'T12:00:00');base.setDate(base.getDate()+1);d.min=ymd(base); if(d.value&&d.value<d.min)d.value='';}
+function setDeparture(){const base=new Date((a.value||a.min)+'T12:00:00');base.setDate(base.getDate()+1);d.min=ymd(base);if(d.value&&d.value<d.min)d.value='';}
 setDeparture();a.addEventListener('change',setDeparture);
-f.addEventListener('submit',(e)=>{e.preventDefault();if(!f.reportValidity())return;const x=new FormData(f);const msg='Hola, quisiera consultar disponibilidad en Hospedaje Doña Pimpa.\nLlegada: '+x.get('arrival')+'\nSalida: '+x.get('departure')+'\nAdultos: '+x.get('adults')+'\nNiños: '+x.get('children')+(x.get('notes')?'\nNotas: '+x.get('notes'):'');window.location.href='https://wa.me/18493441290?text='+encodeURIComponent(msg);});
+f.addEventListener('submit',(e)=>{e.preventDefault();if(!f.reportValidity())return;const x=new FormData(f);const r=selectedRoom();const plan=plans.find(p=>p.id===planSelect.value);window.location.href=makeBookingLink({planLabel:plan?.label,arrival:String(x.get('arrival')||''),departure:String(x.get('departure')||''),adults:String(x.get('adults')||''),children:String(x.get('children')||''),notes:String(x.get('notes')||''),roomLabel:r?.label,roomPhoto:r?.photo},window.location.origin);});
 </script></Layout>

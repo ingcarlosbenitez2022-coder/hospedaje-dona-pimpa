@@ -1,0 +1,4 @@
+---
+const {name, image, alt, description, href, author, source, license, licenseUrl} = Astro.props;
+---
+<article class="card"><img src={image} alt={alt} loading="lazy"/><div class="card-body"><h3>{name}</h3><p>{description}</p>{href&&<a href={href}>Ver guía</a>}<p class="photo-credit">Foto: <a href={source} target="_blank" rel="noopener noreferrer">{author}, Wikimedia Commons</a> · <a href={licenseUrl} target="_blank" rel="noopener noreferrer">{license}</a> · Adaptada a WebP y tamaño web.</p></div></article>

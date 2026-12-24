@@ -1,0 +1,15 @@
+---
+import { facebookUrl, whatsappUrl } from '../data/social';
+const {compact=false}=Astro.props;
+---
+<div class:list={['social-links',{'social-compact':compact}]} aria-label="Redes sociales y contacto">
+  <a class="social-entry" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <span class="social-icon social-whatsapp" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.6l1.4-4.3A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M9 7.4c-1 0-1.6.9-1.6 1.9 0 3.2 3.7 6.7 6.8 7.2 1 .1 2-.4 2.6-1.2.3-.5.3-.8-.1-1l-2-1c-.3-.1-.7 0-.9.4l-.5.8c-1.7-.5-3.3-2-3.9-3.7l.8-.5c.4-.2.5-.6.3-.9l-.9-2c-.1-.2-.4-.2-.6 0Z" fill="currentColor" stroke="none"/></svg></span>
+    {!compact&&<span>WhatsApp</span>}
+  </a>
+  {facebookUrl ? (
+    <a class="social-entry" href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Visitar nuestra página de Facebook"><span class="social-icon social-facebook" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14.5 22v-8.8h3l.5-3.5h-3.5V7.4c0-1 .3-1.7 1.8-1.7H18V2.5c-.4-.1-1.5-.2-2.6-.2-2.8 0-4.7 1.7-4.7 4.8v2.6H7.5v3.5h3.2V22z"/></svg></span>{!compact&&<span>Facebook</span>}</a>
+  ) : (
+    <span class="social-entry social-pending" aria-label="Facebook, próximamente" title="Página de Facebook próximamente"><span class="social-icon social-facebook" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M14.5 22v-8.8h3l.5-3.5h-3.5V7.4c0-1 .3-1.7 1.8-1.7H18V2.5c-.4-.1-1.5-.2-2.6-.2-2.8 0-4.7 1.7-4.7 4.8v2.6H7.5v3.5h3.2V22z"/></svg></span><span>{compact?'Próximamente':'Facebook · Próximamente'}</span></span>
+  )}
+</div>
