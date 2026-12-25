@@ -1,1 +1,40 @@
-<section class="section alt" id="video-promocional"><div class="wrap"><div class="section-head"><span class="eyebrow">Descubre Doña Pimpa</span><h2>Conoce nuestro hospedaje en 30 segundos</h2><p class="lead">Recorre nuestras instalaciones, conoce los servicios y descubre algunos paisajes de Pedernales.</p></div><div class="promo-video-shell"><video class="promo-video" controls playsinline preload="none" poster="/images/video-portada.webp" width="1920" height="1080" aria-label="Video promocional de Hospedaje Doña Pimpa"><source src="/videos/hospedaje-dona-pimpa.mp4" type="video/mp4"/><p>Tu navegador no admite el reproductor de video. <a href="/videos/hospedaje-dona-pimpa.mp4">Abrir video</a>.</p></video></div><p class="fine video-credits">Créditos de imágenes turísticas: <a href="https://commons.wikimedia.org/wiki/File:Bahia_de_las_Aguilas_Dominican_Republic.jpg" target="_blank" rel="noopener noreferrer">Bahía de las Águilas, jordina_collellcortacans</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Hoyo_de_Pelempito.jpg" target="_blank" rel="noopener noreferrer">Hoyo de Pelempito, Eric Carrasco-Nuñez</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>). Fotografías adaptadas al formato del video.</p><div class="actions"><a class="btn" href="/reservaciones/">Consulta tu estadía por WhatsApp</a></div></div></section>
+<section class="intro-video" id="video-promocional" aria-label="Presentación de Hospedaje Doña Pimpa">
+  <div class="wrap intro-video-wrap">
+    <div class="promo-video-shell">
+      <video class="promo-video" id="intro-pimpa" controls muted playsinline preload="metadata" poster="/images/video-portada.webp" width="1920" height="1080" aria-label="Video promocional de Hospedaje Doña Pimpa">
+        <source src="/videos/hospedaje-dona-pimpa.mp4" type="video/mp4"/>
+        <p>Tu navegador no admite el reproductor de video. <a href="/videos/hospedaje-dona-pimpa.mp4">Abrir video</a>.</p>
+      </video>
+    </div>
+    <div class="intro-video-actions">
+      <button type="button" class="intro-sound" id="intro-sound" aria-controls="intro-pimpa" hidden>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
+        <span id="intro-sound-label">Activar sonido</span>
+      </button>
+      <a class="btn" href="/reservaciones/">Consultar disponibilidad</a>
+      <a class="intro-rooms" href="/habitaciones/">Ver habitaciones</a>
+    </div>
+    <p class="fine video-credits">Créditos de imágenes turísticas: <a href="https://commons.wikimedia.org/wiki/File:Bahia_de_las_Aguilas_Dominican_Republic.jpg" target="_blank" rel="noopener noreferrer">Bahía de las Águilas, jordina_collellcortacans</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Hoyo_de_Pelempito.jpg" target="_blank" rel="noopener noreferrer">Hoyo de Pelempito, Eric Carrasco-Nuñez</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>). Fotografías adaptadas al formato del video.</p>
+  </div>
+</section>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('#intro-pimpa');
+  const sound = document.querySelector<HTMLButtonElement>('#intro-sound');
+  const label = document.querySelector<HTMLElement>('#intro-sound-label');
+  if (video && sound && label) {
+    video.muted = true;
+    sound.hidden = false;
+    const syncSound = () => { label.textContent = video.muted ? 'Activar sonido' : 'Silenciar video'; };
+    video.addEventListener('volumechange', syncSound);
+    sound.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted && video.ended) { video.currentTime = 0; }
+      if (!video.muted && video.paused) void video.play().catch(() => {});
+      syncSound();
+    });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.autoplay = true;
+      void video.play().catch(() => {});
+    }
+  }
+</script>
